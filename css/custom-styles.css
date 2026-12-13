@@ -110,3 +110,93 @@ html[color-scheme="dark"] .range-btn.active {
   height: auto;
   border-radius: 4px;
 }
+
+/* ------------------------------------------------------------------ */
+/* Plain "typeset" look (after hayyoth.org): cream paper, black ink,  */
+/* blue underlined links, one narrow centred column.                  */
+/* Delete this block to go back to the old look.                      */
+/* ------------------------------------------------------------------ */
+
+/* one light scheme only, whatever the browser asks for */
+:root,
+:root[color-scheme^='light'],
+:root[color-scheme^='dark'] {
+  --body-background-color: #fcefcf;
+  --body-text-color: #000;
+  --primary-color: #044c9f;
+  --selection-color: #f5d98b;
+  --dim-color: #000;
+  --dim-opacity: 100%;
+  --quote-text-color: #444;
+  --code-background-color: #f6e4b8;
+  --code-text-color: #000;
+  color-scheme: light;
+}
+a#theme-switcher { display: none !important; }
+
+html, body { background: #fcefcf; }
+body { line-height: 1.6; }
+
+/* narrow centred column, no side box */
+html body div#container { max-width: 700px !important; padding: 12px; }
+html body div#main-pane { width: auto !important; max-width: 100% !important; padding: 0; margin: 0; }
+aside#side-pane { display: none !important; }
+
+/* nav: plain row of links with a black rule under it */
+header#main-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1.5px solid #000;
+}
+div[role="navigation"] { justify-content: flex-start !important; }
+#nav-menu { gap: 16px; flex-wrap: wrap; justify-content: flex-start; padding: 12px 0 8px; }
+#nav-menu .nav-item a,
+#nav-dropdown-menu .nav-item a { color: var(--primary-color); text-decoration: underline; font-weight: 400; }
+#nav-menu .nav-item { margin: 0; }
+div#nav-dropdown-menu { border: 1.5px solid #000; border-radius: 0; }
+
+/* links */
+a { color: var(--primary-color); text-decoration: underline; }
+a:hover { color: #000; }
+a > svg { color: #000; }
+
+/* headings: black, plain weight */
+h1, h2, h3, h4, h5, h6 { color: #000; font-weight: 700; }
+h1 { margin: 0.4em 0; }
+
+/* home: plain left-aligned text */
+html body .centered-container { max-width: 100% !important; text-align: left; align-items: flex-start; }
+html[color-scheme] body .centered-container .dim,
+html[color-scheme] body .centered-container .dim p { width: auto !important; margin: 0 !important; color: #000 !important; opacity: 1 !important; }
+.centered-container img { border: 1.5px solid #000 !important; }
+
+/* pictures and figures: square, no rounding */
+main#main-content img,
+.sensor-plot { border-radius: 0; }
+
+/* tables like a printed page */
+table, th, td { border: 1px solid #000; border-collapse: collapse; padding: 4px 6px; }
+
+/* code and quotes */
+code, pre { border-radius: 0 !important; }
+blockquote { border-left: 1.5px solid #000; padding-left: 1em; color: #333; }
+
+/* weather station controls: square black outlines */
+.time-range-buttons { justify-content: flex-start; }
+.sensor-controls { background: transparent; border: 1.5px solid #000; border-radius: 0; }
+.range-btn { border: 1px solid #000; border-radius: 0; color: #000; }
+.range-btn:hover { background: #f6e4b8; border-color: #000; }
+.range-btn.active,
+html[color-scheme="dark"] .range-btn.active { background: #000; border-color: #000; color: #fcefcf; }
+
+/* footer: thin rule, small black text */
+footer#main-footer { color: #000; margin-left: 0 !important; width: 100%; text-align: left; }
+footer#main-footer * { text-align: left; }
+footer#main-footer .footer { width: 100%; margin: 0; padding: 0.8rem 0 0; }
+footer#main-footer .footer-copyright { margin: 0.8rem 0; border-top: 1.5px solid #000; }
+footer#main-footer * { opacity: 1; }
+
+/* home animation */
+.home-figure-intro { margin: 1.5rem 0 0; }
+.home-figure { margin: 1rem 0 0; }
+.home-figure img { display: block; width: 100%; height: auto; border: 0 !important; border-radius: 0 !important; margin: 0 !important; }
+.home-figure figcaption { font-size: 0.8rem; margin-top: 0.4rem; }
