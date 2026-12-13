@@ -138,7 +138,7 @@ html, body { background: #fcefcf; }
 body { line-height: 1.6; }
 
 /* narrow centred column, no side box */
-html body div#container { max-width: 700px !important; padding: 12px; }
+html body div#container { max-width: 700px !important; padding: 12px; box-sizing: border-box; }
 html body div#main-pane { width: auto !important; max-width: 100% !important; padding: 0; margin: 0; }
 aside#side-pane { display: none !important; }
 
@@ -200,3 +200,12 @@ footer#main-footer * { opacity: 1; }
 .home-figure { margin: 1rem 0 0; }
 .home-figure img { display: block; width: 100%; height: auto; border: 0 !important; border-radius: 0 !important; margin: 0 !important; }
 .home-figure figcaption { font-size: 0.8rem; margin-top: 0.4rem; }
+
+/* narrow screens: keep the plain row of links, no dropdown */
+@media (max-width: 768px) {
+  div#nav-menu { display: flex !important; }
+  a#nav-dropdown-button, div#nav-dropdown-menu { display: none !important; }
+}
+header#main-header, header#main-header div[role="navigation"], header#main-header .nav-right { height: auto !important; }
+#nav-menu { row-gap: 2px; }
+#nav-menu .nav-item { line-height: 1.6 !important; }
